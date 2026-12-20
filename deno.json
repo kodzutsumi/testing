@@ -1,6 +1,7 @@
 {
   "name": "@kz/testing",
   "version": "0.0.1",
+  "license": "MIT",
   "exports": {
     "./fw": "./fw/mod.ts",
     "./types": "./types/mod.ts"
