@@ -1,0 +1,151 @@
+{
+  "name": "@kz/testing",
+  "version": "0.0.1",
+  "exports": {
+    "./fw": "./fw/mod.ts",
+    "./types": "./types/mod.ts"
+  },
+  "importMap": "./import_map.json",
+  "tasks": {
+    "cov": {
+      "description": "Run all coverage tasks",
+      "dependencies": [
+        "x-cov:gen",
+        "x-cov:view"
+      ]
+    },
+    "lint": {
+      "description": "Run all linters",
+      "dependencies": [
+        "x-lint:code",
+        "x-lint:exports",
+        "x-lint:copyright"
+      ]
+    },
+    "docs": {
+      "description": "Generate documentation",
+      "dependencies": [
+        "x-docs:testing"
+      ]
+    },
+    "test": {
+      "description": "Run tests and coverage including docs",
+      "command": "deno test '**/*.ts' --allow-all --doc --coverage=./artifacts/coverage --trace-leaks --clean"
+    },
+    "checks": {
+      "description": "Run all checks",
+      "command": "deno task test && deno task lint && deno task fmt && deno task cov"
+    },
+    "fmt": {
+      "description": "Run formatter",
+      "command": "deno fmt && deno fmt --check"
+    },
+    "pre-commit": {
+      "description": "Run pre-commit checks.",
+      "command": "deno task checks && deno task docs && deno task x-publish-test"
+    },
+    "x-cov:gen": {
+      "description": "DEPENDENCY! Generate lcov coverage report",
+      "command": "deno task x-cov:analyze --lcov --output=artifacts/cov.lcov"
+    },
+    "x-cov:view": {
+      "description": "DEPENDENCY! View coverage report in HTML",
+      "command": "deno task x-cov:analyze --html"
+    },
+    "x-cov:analyze": {
+      "description": "DEPENDENCY! Analyze code coverage",
+      "command": "deno coverage --exclude=\"(test|spec)\\.(js|mjs|ts|jsx|tsx)$\" artifacts/coverage/"
+    },
+    "x-lint:code": {
+      "description": "DEPENDENCY! Lint code",
+      "command": "deno lint --config ./deno.json"
+    },
+    "x-lint:exports": {
+      "description": "DEPENDENCY! Lint export statements",
+      "command": "deno run --allow-read ./.build/export_star_check.ts"
+    },
+    "x-lint:copyright": {
+      "description": "DEPENDENCY! Lint copyright headers",
+      "command": "deno run --allow-write=. --allow-read=. jsr:@cknight/copyright-checker/updater config.json"
+    },
+    "x-lint:clean": {
+      "description": "DEPENDENCY! Clean linting artifacts",
+      "command": "deno run --allow-read --allow-write ./.build/clean_files.ts"
+    },
+    "x-docs:testing": {
+      "description": "DEPENDENCY! Generate documentation for testing package",
+      "command": "deno doc --html --lint --output=artifacts/docs --name='@kz/testing' ./*/mod.ts"
+    },
+    "x-publish-test": {
+      "description": "DEPENDENCY! Run publish test.",
+      "command": "deno publish --dry-run --allow-dirty"
+    }
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "recommended"
+      ],
+      "include": [
+        "ban-untagged-todo",
+        "camelcase",
+        "default-param-last",
+        "eqeqeq",
+        "explicit-function-return-type",
+        "no-throw-literal",
+        "verbatim-module-syntax",
+        "prefer-ascii",
+        "no-undef",
+        "no-sync-fn-in-async-fn",
+        "no-sparse-arrays",
+        "no-self-compare",
+        "no-non-null-assertion",
+        "no-non-null-asserted-optional-chain",
+        "no-external-import",
+        "no-eval",
+        "no-const-assign",
+        "no-boolean-literal-for-arguments",
+        "no-await-in-loop",
+        "guard-for-in",
+        "explicit-module-boundary-types"
+      ]
+    }
+  },
+  "fmt": {
+    "bracePosition": "sameLine",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "nextControlFlowPosition": "sameLine",
+    "operatorPosition": "nextLine",
+    "proseWrap": "preserve",
+    "quoteProps": "consistent",
+    "semiColons": true,
+    "singleBodyPosition": "sameLine",
+    "singleQuote": true,
+    "sortNamedExports": "caseInsensitive",
+    "sortNamedImports": "caseInsensitive",
+    "spaceAround": false,
+    "spaceSurroundingProperties": true,
+    "trailingCommas": "onlyMultiLine",
+    "useBraces": "always",
+    "useTabs": false
+  },
+  "exclude": [
+    ".git",
+    "artifacts"
+  ],
+  "publish": {
+    "include": [
+      "README.md",
+      "LICENSE",
+      "**/*.ts",
+      "deno.json",
+      "deno.lock",
+      "**/*.json"
+    ],
+    "exclude": [
+      "**/*.test.ts",
+      "**/*.spec.ts"
+    ]
+  }
+}
