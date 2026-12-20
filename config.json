@@ -1,0 +1,13 @@
+{
+  "extensions": [
+    ".ts",
+    ".js"
+  ],
+  "exclusions": [
+    "artifacts"
+  ],
+  "headerText": "// Copyright {TIMEFRAME} integereleven. All rights reserved. MIT license.",
+  "rootDir": ".",
+  "firstYear": 2020,
+  "quiet": false
+}
