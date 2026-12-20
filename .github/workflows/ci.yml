@@ -38,10 +38,6 @@ jobs:
 
   cleanliness:
     runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os:
-          - ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
