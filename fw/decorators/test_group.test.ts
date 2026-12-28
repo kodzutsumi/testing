@@ -20,4 +20,13 @@ class _ {
 
     assert(group, 'Test Group');
   }
+
+  @Test()
+  @TestGroup(Symbol.for('testing'))
+  @inspect
+  [TestNames.new](): void {
+    const { group } = state.metadata;
+
+    assert(group, 'Symbol(testing)');
+  }
 }

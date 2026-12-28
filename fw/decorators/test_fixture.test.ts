@@ -18,6 +18,7 @@ let testCalls = 0;
 
 const [inspect, state] = useInspect.fixture();
 const [inspect2, state2] = useInspect.fixture();
+const [inspect3, state3] = useInspect.fixture();
 
 @TestFixture()
 class _TestFixture {
@@ -76,5 +77,16 @@ class _ {
 
     assertEquals(label, 'TestFixture');
     assertEquals(name, '_');
+  }
+}
+
+@TestFixture(Symbol.for('testing'))
+@inspect3
+class __ {
+  @Test()
+  [TestNames.new](): void {
+    const { label } = state3.metadata;
+
+    assertEquals(label, Symbol.for('testing'));
   }
 }
