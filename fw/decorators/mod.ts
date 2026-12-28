@@ -2,6 +2,7 @@
 export { AfterAll } from './after_all.ts';
 export { AfterEach } from './after_each.ts';
 export { BeforeAll } from './before_all.ts';
+export { CoveredBy } from './covered_by.ts';
 export { BeforeEach } from './before_each.ts';
 export { Should } from './should.ts';
 export { ShouldNot } from './should_not.ts';

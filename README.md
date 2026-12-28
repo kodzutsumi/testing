@@ -1,7 +1,5 @@
 This package provides testing utilities.
 
-- [Assertions](https://jsr.io/@kz/testing/doc/assert/~)
-- [Expect interface](https://jsr.io/@kz/testing/doc/expect/~)
 - [Testing suite](https://jsr.io/@kz/testing/doc/fw/~)
 - [Type testing](https://jsr.io/@kz/testing/doc/types/~)
 
@@ -76,3 +74,9 @@ class _ {
   }
 }
 ```
+
+---
+
+<p align="center">
+<img src="https://docs.i11n.io/assets/img/png/64/banner.png" alt="integereleven" />
+</p>
