@@ -25,7 +25,7 @@ import { Test } from './test.ts';
 export function CoveredBy<Args extends unknown[] = unknown[]>(
   ...labels: TestLabel[]
 ): TestDecorator<Args> {
-  const label = labels.join(', ');
+  const label = labels.map((l) => l.toString()).join(', ');
 
   return Test(`should be covered by: ${label.toString()}`);
 }
