@@ -1,3 +1,5 @@
+[![CI](https://github.com/kodzutsumi/testing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kodzutsumi/testing/actions/workflows/ci.yml)
+
 This package provides testing utilities.
 
 - [Testing suite](https://jsr.io/@kz/testing/doc/fw/~)
@@ -78,5 +80,20 @@ class _ {
 ---
 
 <p align="center">
-<img src="https://docs.i11n.io/assets/img/png/64/banner.png" alt="integereleven" />
+  <img src="https://docs.i11n.io/assets/img/png/64/banner.png" alt="integereleven" />
+</p>
+
+<p align="center">
+  &nbsp;
+  <a href="https://jsr.io/@kz/testing">
+    <img src="https://jsr.io/badges/@kz/testing" alt="JSR version" />
+  </a>
+  &nbsp;
+  <a href="https://jsr.io/@kz/testing">
+    <img src="https://jsr.io/badges/@kz/testing/score" alt="JSR Score" />
+  </a>
+  &nbsp;
+  <a href="https://jsr.io/@kz/testing">
+    <img src="https://jsr.io/badges/@kz/testing/total-downloads" alt="JSR downloads" />
+  </a>
 </p>

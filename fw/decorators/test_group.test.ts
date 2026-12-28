@@ -1,5 +1,5 @@
 // Copyright 2020-2026 integereleven. All rights reserved. MIT license.
-import { assert } from '@std/assert';
+import { assert, assertEquals } from '@std/assert';
 import {
   Test,
   TestFixture,
@@ -27,6 +27,6 @@ class _ {
   [TestNames.new](): void {
     const { group } = state.metadata;
 
-    assert(group, 'Symbol(testing)');
+    assertEquals(group, Symbol.for('testing'));
   }
 }
