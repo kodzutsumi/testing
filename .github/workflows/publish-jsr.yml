@@ -3,7 +3,7 @@ name: Publish to JSR
 on:
   release:
     types: [published]
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   publish:
