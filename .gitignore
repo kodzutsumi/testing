@@ -3,6 +3,7 @@ test-dir/
 deno.lock
 cov.lcov
 coverage/
+artifacts/
 .DS_Store
 .idea
 .vim
