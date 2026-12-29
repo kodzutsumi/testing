@@ -32,7 +32,7 @@ jobs:
       - name: Commit and open release PR
         env:
           BRANCH: ${{ steps.branch.outputs.name }}
-          GH_TOKEN: ${{ secrets.GITHUB_T  OKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet; then
             echo "No version bumps detected; nothing to do."
