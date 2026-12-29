@@ -2,7 +2,18 @@ name: Bump Version
 permissions:
   contents: write
   pull-requests: write
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Version increment to apply
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
 
 jobs:
   build:
@@ -26,7 +37,8 @@ jobs:
       - name: Run version bump
         run: |
           git fetch --unshallow origin
-          deno bump-version
+          deno bump-version "${{ inputs.increment }}"
+          test -f Releases.md || touch Releases.md
           deno fmt Releases.md
 
       - name: Commit and open release PR
