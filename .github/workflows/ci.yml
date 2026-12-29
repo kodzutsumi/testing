@@ -1,13 +1,13 @@
 name: CI
 
-on:
-  push:
-    branches: ['main', 'dev']
-  pull_request:
-    branches: ['main', 'dev']
-
 permissions:
   contents: read
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
 
 jobs:
   tests:
@@ -19,19 +19,20 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          # - macOS-latest
+          - macOS-latest
         deno:
           - v2.9.9
           - v2.x
 
     steps:
       - name: Setup repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
           deno-version: ${{ matrix.deno }}
+          cache: true
 
       - name: Run tests
         run: deno task test
@@ -44,12 +45,13 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
+          - windows-latest
 
     steps:
       - name: Setup repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install Deno
+      - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.9.9
