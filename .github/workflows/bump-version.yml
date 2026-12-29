@@ -27,11 +27,12 @@ jobs:
         run: |
           git fetch --unshallow origin
           deno bump-version
-          deno fmt RELEASES.md
+          deno fmt Releases.md
 
       - name: Commit and open release PR
         env:
           BRANCH: ${{ steps.branch.outputs.name }}
+          GH_TOKEN: ${{ secrets.GITHUB_T  OKEN }}
         run: |
           if git diff --quiet; then
             echo "No version bumps detected; nothing to do."
@@ -47,4 +48,4 @@ jobs:
             --base main \
             --head "$BRANCH" \
             --title "chore: release $(date -u +%Y.%m.%d)" \
-            --body "Automated release PR. Review the version bumps and \`RELEASES.md\` before merging."
+            --body "Automated release PR. Review the version bumps and \`Releases.md\` before merging."

@@ -26,7 +26,7 @@ jobs:
       - name: Format
         run: deno fmt --check
 
-      - name: Lint
+      - name: Test
         run: deno task test
 
       - name: Publish to JSR
